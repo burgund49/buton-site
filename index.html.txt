@@ -1,0 +1,75 @@
+
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Mesajım</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    a {
+      text-decoration: none;
+      padding: 14px 28px;
+      background: #3498db;
+      color: white;
+      border-radius: 8px;
+      font-size: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      transition: background 0.2s ease;
+    }
+    a:hover {
+      background: #2980b9;
+    }
+  </style>
+</head>
+<body>
+  <a href="#" id="show">Mesajı aç</a>
+
+  <script>
+    document.getElementById('show').addEventListener('click', function(e){
+      e.preventDefault();
+      var w = window.open('', '_blank');
+      if(!w) {
+        alert('Tarayıcı pop-up engelliyor olabilir.');
+        return;
+      }
+      w.document.write(`
+        <!doctype html>
+        <html lang="tr">
+        <head>
+          <meta charset="utf-8">
+          <title>Mesaj</title>
+          <style>
+            body {
+              background: linear-gradient(135deg, #ffecd2, #fcb69f);
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              height: 100vh;
+              margin: 0;
+            }
+            h1 {
+              font-family: Georgia, serif;
+              font-size: 48px;
+              color: #2c3e50;
+              text-align: center;
+            }
+          </style>
+        </head>
+        <body>
+          <h1>rena yucel seni çok beğendim 💖</h1>
+        </body>
+        </html>
+      `);
+      w.document.close();
+    });
+  </script>
+</body>
+</html>
